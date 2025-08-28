@@ -1,0 +1,11 @@
+resources:
+  pipelines:
+    kafka_dlt_pipeline:
+      name: KafkaDLTSilver
+      continuous: true # Continuous streaming mode for auto CDC processing
+      catalog: main
+      target: kafka_dlt
+      serverless: true
+      libraries:
+        - notebook:
+            path: ../src/dlt_pipeline_notebook.ipynb

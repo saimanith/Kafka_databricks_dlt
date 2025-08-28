@@ -1,0 +1,16 @@
+resources:
+  jobs:
+    kafka_raw_ingestion_job:
+      name: KafkaRawIngestion
+      schedule:
+        quartz_cron_expression: "0 * * * * ?" # Run hourly on the hour
+        timezone_id: "America/Chicago"
+      tasks:
+        - task_key: kafka_ingest_task
+          notebook_task:
+            notebook_path: /Users/saimanith.bunty921@gmail.com/src/raw_ingest_notebook
+        - task_key: kafka_dlt_task
+          pipeline_task:
+            pipeline_id: ea95ea1c-aab3-4962-8fe0-233801bd50eb
+          depends_on:
+            - task_key: kafka_ingest_task

@@ -1,0 +1,14 @@
+bundle:
+  name: kafka-dlt-example
+
+include:
+  - resources/pipeline.yml
+  - resources/ingestion_job.yml
+
+targets:
+  dev:
+    default: true
+    mode: development
+    workspace:
+      host: https://dbc-dfc411fa-df88.cloud.databricks.com
+      root_path: ~/kafka-dlt-example
